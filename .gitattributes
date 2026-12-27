@@ -1,0 +1,5 @@
+# The verified source package keeps the same bytes on checkout, including vendored notices.
+* -text
+*.dll binary
+*.pdf binary
+*.png binary

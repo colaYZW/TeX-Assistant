@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "hostVersion": "26.1218.6710.0",
+  "provider": "isolated loopback fixture",
+  "backendSha256": "8ef1aab913f3cf8279e522fe99e6c3cbc6c9fa77b73234ad8a396cf2950b8000",
+  "backendEntrySha256": "82709169d1874e3d88d721b456eb8cd29d3d450b3b618a64901800f416e668f7",
+  "concurrentThreads": 3,
+  "allStartedBeforeAnyReleased": true,
+  "distinctThreadsAndTurns": true,
+  "startOrder": [
+    "A",
+    "B",
+    "C"
+  ],
+  "completionOrder": [
+    "C",
+    "A",
+    "B"
+  ],
+  "onePairPerThread": true,
+  "independentHistory": true,
+  "staleTurnStopRejected": true,
+  "steerAcknowledgedSameTurn": true,
+  "steerVisibleOnlyInTarget": true,
+  "secondGroupStart": [
+    "D",
+    "E",
+    "F"
+  ],
+  "secondGroupCompletion": [
+    "E interrupted",
+    "F completed",
+    "D corrected"
+  ],
+  "unrelatedTurnCompletedNormally": true,
+  "stoppedOnlyRequestedTurn": true,
+  "isolatedNotifications": true,
+  "unmodifiedSample": true,
+  "modelRequests": 7,
+  "quietInstructionsPreserved": true,
+  "noAuthorization": true,
+  "passed": true
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "qt.qt6.6112.win64_mingw",
+    "version": "6.11.2-0-202608131017",
+    "archive": "qtbase-Windows-Windows_11_24H2-Mingw-Windows-Windows_11_24H2-X86_64.7z",
+    "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6112/qt6_6112_mingw/qt.qt6.6112.win64_mingw/6.11.2-0-202608131017qtbase-Windows-Windows_11_24H2-Mingw-Windows-Windows_11_24H2-X86_64.7z",
+    "sha256": "8bbd42aa6b7dbb3ac9c88762bbf6f974e29348054186ef5cb920b105c786d81d"
+  },
+  {
+    "name": "qt.tools.win64_mingw1510",
+    "version": "15.1.0-202610271023",
+    "archive": "mingw1510.7z",
+    "url": "https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/tools_mingw1510/qt.tools.win64_mingw1510/15.1.0-202610271023mingw1510.7z",
+    "sha256": "23250e2bb68d8e9a54170975d0027a405175c7ed01b397ffe72e2e89bfe00ed3"
+  }
+]

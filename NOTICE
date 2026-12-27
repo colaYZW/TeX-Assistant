@@ -1,0 +1,39 @@
+TeX Assistant v1.0.0
+Copyright (C) 2026 TeX Assistant contributors
+
+TeX Assistant is free software. You may redistribute and modify the project's
+own code under the GNU Affero General Public License, version 3 only
+(SPDX-License-Identifier: AGPL-3.0-only). See LICENSE for the full terms.
+
+This software comes WITHOUT ANY WARRANTY, including any implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE, to the extent permitted
+by law. Each contributor retains the rights they hold in their work.
+
+Corresponding source
+The matching source archive is TeX-Assistant-v1.0.0-source.zip. Obtain it at
+no extra charge from the same release page as the Windows x64 archive.
+For offline distribution, provide both ZIPs together. See docs/BUILD.md for
+the build and installation instructions.
+
+Qt libraries
+TeX Assistant uses Qt Core, Qt Gui and Qt Widgets under the GNU Lesser
+General Public License, version 3 (LGPLv3). Copyright in these libraries
+belongs to The Qt Company Ltd. and other Qt contributors. The plugin
+dynamically links to the host's Qt DLLs. Users may replace them with
+interface-compatible modified versions and reverse engineer the combined
+work to debug modifications to those libraries. See licenses/LGPL-3.0.txt,
+licenses/GPL-3.0.txt and THIRD_PARTY_NOTICES.md for the terms and source
+locations.
+
+Third-party materials retain their respective licenses and notices. See
+THIRD_PARTY_NOTICES.md and docs/PROVENANCE.md for details. Product names
+and trademarks belong to their respective owners.
+
+中文摘要
+项目自有代码采用 GNU AGPL 第 3 版，仅限该版本。可依许可修改和再分发。
+在法律允许的范围内，软件不提供担保。同一发布页提供对应的免费源码包。
+离线分享时请同时提供安装包和源码包。
+
+插件动态使用宿主提供的 Qt Core、Qt Gui 和 Qt Widgets，适用 GNU LGPL
+第 3 版。用户可替换为接口兼容的修改版本，也可为调试对这些库的修改而
+对组合程序进行逆向工程。第三方组件保留各自许可。完整条款见上述文件。

@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/codex-sidebar">
+        <file>toolbar-default.png</file>
+    </qresource>
+</RCC>

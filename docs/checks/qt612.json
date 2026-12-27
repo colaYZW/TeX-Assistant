@@ -1,0 +1,148 @@
+{
+  "checks": [
+    "Loaded the requested release DLL",
+    "Native right-side dock",
+    "Only the synthetic document is active",
+    "Restored the sample conversation",
+    "First chat continues in the background",
+    "Two active edits on the same document",
+    "Author's manual change during both replies",
+    "Saved both edits and the author's independent change",
+    "PDF attributed to the right source",
+    "Next draft survived completion",
+    "Background edit has the same PDF receipt",
+    "Draft does not leak to the first chat",
+    "The diff is available after the edit",
+    "Undo first chat only",
+    "Restored the other draft",
+    "Undo second chat keeps the author's edit",
+    "Undo second rollback in one step",
+    "Undo first rollback in one step",
+    "One native undo per accepted edit",
+    "Manual change has a separate undo",
+    "Toolbar closes the dock"
+  ],
+  "version": "1.0.0",
+  "passed": true,
+  "packageDLL": "1b52a6959e25a7d9a5803163134dfb5458ff73ea10efe27b5150719be89105df",
+  "questionChecks": [
+    "One toolbar click opens the chat directly",
+    "No license dialog on startup",
+    "The license dialog can be opened on demand",
+    "An attached question returns only the ordinary answer",
+    "Discussion preserves the manuscript",
+    "Detached question has no edit binding",
+    "Detached question returns an answer without modifying the manuscript"
+  ],
+  "documentBindingVerified": true,
+  "parallelChecks": [
+    "Parallel session loaded the release",
+    "Start with a single saved conversation",
+    "New blank tab has an empty draft",
+    "A history item reuses the empty tab",
+    "Fourth task starts in a blank tab without a thread ID",
+    "Five independent tabs are open",
+    "Closing the current tab leaves its neighbors open",
+    "Reopening restores both the chat and draft",
+    "Wide view fits all five tab headers",
+    "Narrow view uses overflow without losing a tab",
+    "Switching back restores the first draft",
+    "Choosing an open chat focuses its existing tab",
+    "The third draft is independent",
+    "Three chats run at once",
+    "A fourth chat can be opened while three run",
+    "The fourth request waits without reaching the backend",
+    "The waiting message appears once in the empty chat",
+    "Retrieving a request removes its waiting bubble",
+    "Taking back a waiting task preserves both the new draft and unsent request",
+    "Resubmission waits for one slot",
+    "No manual dequeue before a slot is free",
+    "Closing a running tab neither cancels it nor starts the queued task",
+    "The fourth chat is created automatically in the background",
+    "Author edits between asynchronous replies",
+    "Unrelated edits apply and save while the second chat remains selected",
+    "Only the overlapping request fails",
+    "Reopening a formerly running tab shows its saved edit",
+    "Only the delivered question and answer remain after dispatch",
+    "The queued edit has its own successful build",
+    "The new draft survived background dispatch",
+    "Undo of the queued edit keeps both other edits and the author change",
+    "Undo of the rollback is a single action",
+    "Two background commits undo independently",
+    "Author edit retained its own undo",
+    "No hidden or duplicate edit was applied"
+  ],
+  "peakConcurrent": 3,
+  "taskOrder": [
+    [
+      "send",
+      "alpha"
+    ],
+    [
+      "send",
+      "beta"
+    ],
+    [
+      "send",
+      "gamma"
+    ],
+    [
+      "answered",
+      "beta"
+    ],
+    [
+      "send",
+      "delta"
+    ],
+    [
+      "answered",
+      "alpha"
+    ],
+    [
+      "answered",
+      "gamma"
+    ],
+    [
+      "answered",
+      "delta"
+    ]
+  ],
+  "queuedBuildVerified": true,
+  "blankChecks": [
+    "First empty tab is independent",
+    "Second empty tab has its own draft",
+    "Returning to the first empty tab restores its question",
+    "First message is pending without a conversation ID",
+    "Switching before acknowledgement keeps the other draft",
+    "A delayed ID binds only its original tab",
+    "Assigned chat keeps its answer and next draft"
+  ],
+  "restartChecks": [
+    "Restart restores the active blank slot and all three tabs",
+    "Restart restores the assigned chat without a duplicate submission"
+  ],
+  "lateIDVerified": true,
+  "historyChecks": [
+    "Chronological reload through 24 messages",
+    "Offscreen turns and progress are not rendered",
+    "Chronological reload through 48 messages",
+    "Chronological reload through 72 messages",
+    "Chronological reload through 80 messages",
+    "Compressed turn and progress restored together",
+    "Chronological reload through 86 messages",
+    "A checkpoint was persisted before typing stopped",
+    "Reload releases expanded history without replacing the draft"
+  ],
+  "noQuestionWriteOrBuild": true,
+  "directStartup": true,
+  "licenseDialog": true,
+  "sampleRestored": true,
+  "editedPDFVerified": true,
+  "uninstalled": true,
+  "statePreserved": true,
+  "isolatedDesktop": true,
+  "offlineBackend": true,
+  "referencesResolved": true,
+  "restoredStyle": true,
+  "originalMacrosPreserved": true
+}

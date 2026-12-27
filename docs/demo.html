@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>TeX Assistant · demo.tex</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15354f;--teal:#00695e;--pale:#daf3ec;--faint:#e2e9eb;--mute:#506575}
+body{margin:0;background:#f4f8f9;color:var(--ink);font:16px/1.62 "Segoe UI","Microsoft YaHei UI",sans-serif}
+header,main,footer{width:min(1140px,92%);margin:auto}
+header,.brand,nav,.row,footer{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:12px}
+header{padding:22px 0 18px}.brand{gap:10px;font-size:20px;font-weight:650;letter-spacing:-.45px}
+.brand img{width:37px;height:37px}
+button{font:inherit;background:transparent;border:0;color:inherit;cursor:pointer;line-height:1.4}
+button:focus-visible{outline:3px solid #187ba9;outline-offset:2px}
+button:hover{color:var(--teal)}
+#language,#full,#close{padding:9px 12px;border-radius:7px;font-size:14px;border:1px solid #becdd4}
+nav{gap:clamp(10px,3.6vw,55px);border-bottom:1px solid #c8d5da}
+nav button{font-size:15px;padding:12px 2px 13px;color:var(--mute);position:relative}
+nav button[aria-pressed=true]{color:var(--teal);font-weight:650}
+nav button[aria-pressed=true]:after{content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--teal)}
+article{display:grid;grid-template-columns:1fr minmax(310px,415px);align-items:center;gap:clamp(25px,6vw,86px);padding:30px 0 34px}
+h1{font-size:clamp(29px,3.25vw,42px);font-weight:650;letter-spacing:-.035em;line-height:1.25;text-wrap:balance;margin:0}
+p{margin:14px 0 0;text-wrap:pretty}#body{max-width:58ch;color:#344f63}
+.sheet{background:white;color:#203449;border:1px solid var(--faint);border-radius:4px;padding:24px clamp(16px,2.8vw,38px) 30px;margin:28px 0;box-shadow:0 4px 12px #16365108}
+.sheet div{color:var(--teal);font-size:14px;font-weight:600}
+.sheet h2{font:700 23px/1.3 Cambria,Georgia,serif;margin:18px 0 7px}
+.sheet p{font:20px/1.6 Cambria,Georgia,serif;margin:5px 0}
+mark,ins{background:var(--pale);color:#095448;text-decoration:none}
+del{color:#853b2a;text-decoration-color:#bb7263;background:#fbece6}
+.sheet small{display:block;font-size:14px;margin-top:16px;color:var(--mute)}
+.buttons{display:flex;gap:10px;align-items:center}
+#next,#prev{border-radius:9px;padding:11px 19px;font-weight:600;font-size:15px}
+#prev{background:#e3ecee}#next{background:var(--ink);color:#fff}#next:hover{background:var(--teal)}
+#prev:disabled{cursor:default;opacity:.4;color:var(--mute)}
+#count{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+figure{margin:0;display:grid;justify-items:center;gap:10px}
+#capture{width:100%;max-width:395px;border:1px solid #d7e3e9;border-radius:10px;display:block}
+figcaption,footer{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid #c8d5da;padding:16px 0 26px;align-items:start}footer span:last-child{white-space:nowrap}
+dialog{max-width:96%;max-height:96%;border:0;border-radius:10px;padding:12px;color:var(--ink)}
+dialog::backdrop{background:#0c263dc2}
+dialog img{display:block;max-width:100%;max-height:75vh;margin-top:8px}
+@media(max-width:780px){article{grid-template-columns:1fr;padding-top:25px}.sheet{margin:20px 0}
+nav{justify-content:space-between;gap:3px}nav button{font-size:14px}
+footer{flex-direction:column}.brand{font-size:18px}.brand img{width:30px;height:30px}
+#language,#full,#prev,#next{font-size:14px;padding:9px 10px}header{padding:15px 0}}
+@media(max-width:480px){nav button{font-size:13px;min-height:54px}#count{font-size:13px}.sheet p{font-size:18px}#full{font-size:13px}html[lang="zh-CN"] h1{font-size:clamp(24px,7.5vw,29px)}}
+</style>
+<header><div class="brand"><img alt="小西橘 / Xiao Xiju" src="../native/toolbar-default.png">TeX Assistant</div><button id="language">English</button></header>
+<main>
+<nav aria-label="Demo"></nav>
+<article>
+  <section>
+    <div aria-live="polite"><h1 id="title"></h1><p id="body"></p>
+    <section class="sheet" lang="en">
+      <div>demo.tex</div>
+      <h2>2 &nbsp; Results</h2>
+      <p id="passage"></p>
+      <small id="note"></small>
+    </section></div>
+    <div class="row"><div class="buttons"><button id="prev"></button><button id="next"></button></div><span id="count"></span></div>
+  </section>
+  <figure><img id="capture" width="560" height="849" style="height:auto" alt=""><figcaption><button id="full" aria-haspopup="dialog"></button></figcaption></figure>
+</article>
+</main>
+<footer><span id="method"></span><span>v1.0.0</span></footer>
+<dialog id="editor"><div class="row"><strong>TeXstudio</strong><button id="close"></button></div><img alt="TeXstudio with the revised sample and two chat tabs" src="images/05-editor.png"></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const a='The pilot reduced waiting time.', b='The effect was larger on busy days.';
+const x='Mean waiting time fell by four minutes during the pilot.', y='The decrease was six minutes on busy days and two on quiet days.';
+const steps=[
+  ['01-before','<mark>'+a+'</mark> '+b,
+    ['读表','等待时间缩短了多少？','打开示例文稿，先请侧栏概括表格。客流少时缩短 2 分钟，客流多时缩短 6 分钟。两类日期等权计算，平均缩短 4 分钟。','第一句还没交代变化幅度。'],
+    ['Read','How much shorter was the wait?','Ask about the table in the sample paper. The reduction was two minutes on quiet days and six on busy days. Giving the two groups equal weight yields four minutes.','The first sentence omits the size of the change.']],
+  ['02-parallel',a+' <mark>'+b+'</mark>',
+    ['并行改稿','让不同对话分别修改一句','第一条对话补上平均降幅。点加号开第二条对话，要求分别报告两组的变化。还可以继续开标签。默认最多三个任务同时运行。','两条回复都还在生成。第二句将补上分组数据。'],
+    ['Edit','Give each chat a sentence','Ask the first chat to quantify the average. Open another tab to describe the two groups. You can open more tabs. Up to three tasks run at once by default.','Both requests are in progress. The second targets the group comparison.']],
+  ['03-built','<ins>'+x+'</ins> <ins>'+y+'</ins>',
+    ['保存与编译','两处改动写入同一份文稿','两条对话先后写入各自的句子。保存后，TeXstudio 编译更新的文稿。测试还检查了 PDF 中的两句新文字和作者手改的那一句。','“请再核查表格引用。”是下一条草稿，保留在第二个标签页。'],
+    ['Build','One manuscript, both changes','TeXstudio saves the edited document and runs the configured build. The test checks both revised sentences and the author’s change in the resulting PDF.','The next draft stays in the second chat.']],
+  ['06-diff','<del>'+a+'</del> <ins>'+x+'</ins> '+y,
+    ['核对与撤销','只撤销第一条对话的修改','回到第一个标签，点击“查看差异”。如需恢复第一句，返回对话点“撤销本轮”。第二句和作者的手改都会保留。','下方按钮可切换这段示例的撤销效果。'],
+    ['Undo','Undo just the first edit','Open the first chat and inspect its diff. Return to the chat and choose 撤销本轮 to restore the first sentence. The second edit and the author’s own change survive.','Use the button below to preview the effect on this passage.']]
+];
+let i=0,lang=location.hash==='#en'?1:0,undone=false;
+const t=(zh,en)=>lang?en:zh;
+const tabs=steps.map((step,n)=>{const btn=document.createElement('button');btn.onclick=()=>move(n);document.querySelector('nav').append(btn);return btn});
+function move(n){i=Math.max(0,Math.min(n,steps.length-1));undone=false;paint()}
+function paint(){
+  document.documentElement.lang=t('zh-CN','en');
+  const step=steps[i],words=step[2+lang];
+  tabs.forEach((btn,n)=>{btn.textContent=steps[n][2+lang][0];btn.setAttribute('aria-pressed',n===i)});
+  $('title').textContent=words[1];$('body').textContent=words[2];
+  $('passage').innerHTML=undone?a+' <ins>'+y+'</ins>':step[1];
+  $('note').lang=document.documentElement.lang;
+  $('note').textContent=undone?t('已恢复第一句，第二句仍有分组数据。','The first sentence is restored. The group comparison is still present.'):words[3];
+  $('capture').src='images/'+step[0]+'.png';$('capture').alt=words[0]+t('时的侧栏实测截图',' · captured sidebar (Chinese)');
+  $('count').textContent=(i+1)+' / 4';
+  $('language').textContent=t('English','简体中文');
+  $('prev').textContent=t('上一步','Back');$('prev').disabled=i===0;
+  $('next').textContent=i===3?(undone?t('重新演示','Restart'):t('试试撤销','Try undo')):t('下一步','Next');
+  $('full').textContent=t('查看完整编辑器截图','Full editor screenshot');
+  $('method').textContent=t('实测截图来自独立的 TeXstudio。文稿为虚构样例，回复由测试脚本提供。页面离线运行，不会改动文件。','Real TeXstudio captures with a fictional paper and scripted replies. This offline tour never writes to files.');
+  $('close').textContent=t('关闭','Close');
+}
+$('language').onclick=()=>{lang=1-lang;paint()};
+$('prev').onclick=()=>move(i-1);
+$('next').onclick=()=>{if(i<3)move(i+1);else if(undone)move(0);else{undone=true;paint()}};
+$('full').onclick=()=>$('editor').showModal();
+$('close').onclick=()=>$('editor').close();
+document.addEventListener('keydown',e=>{if($('editor').open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight')move(i+1);if(e.key==='ArrowLeft')move(i-1)});
+paint();
+</script>
+</html>

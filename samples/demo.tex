@@ -1,0 +1,59 @@
+% TeX Assistant demo. All observations in this file are fictional.
+% Compile with pdfLaTeX or XeLaTeX. No bibliography or external images needed.
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{18344D}
+\definecolor{accent}{HTML}{007469}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+\begin{document}
+{\small\sffamily\color{accent}\bfseries FIELD NOTES \quad / \quad 01
+\hfill SYNTHETIC DATA}
+\par{\color{ink}\rule{\linewidth}{1pt}}
+\vspace{8pt}
+{\LARGE\bfseries\color{ink} A shorter wait at the service desk\par}
+{\small\itshape A fictional pilot study for testing manuscript edits.}
+
+\section{Study design}
+Two service desks shared a queue during a short pilot. We compare the
+mean waiting time before and during the pilot for two levels of demand.
+The sample covers four weeks.
+
+\begin{table}[h]
+\centering
+\caption{Mean waiting time in minutes}\label{tab:wait}
+\begin{tabular*}{0.86\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Day type & Before & During & Reduction\\
+\midrule
+Quiet & 12 & 10 & 2\\
+Busy  & 24 & 18 & 6\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\section{Results}
+The pilot reduced waiting time.
+The effect was larger on busy days.
+Table~\ref{tab:wait} reports both group means.
+
+Let $w_{d,0}$ and $w_{d,1}$ denote the mean waiting times before and
+during the pilot on a day of type $d$. With equal weight on each type,
+the average reduction is
+\begin{equation}\label{eq:average}
+  \bar{\Delta}=\frac{1}{2}\sum_{d\in\{\mathrm{quiet},\mathrm{busy}\}}
+    (w_{d,0}-w_{d,1})=\frac{2+6}{2}=4\text{ minutes}.
+\end{equation}
+
+\section{Limitations}
+Equation~\eqref{eq:average} describes this sample. A comparison group
+would help separate changes in staffing from the timing of the pilot.
+
+% Optional chart goes here.
+\vfill
+{\color{accent}\rule{0.08\linewidth}{1.5pt}}\quad
+{\small\sffamily\color{ink}Example manuscript \hfill 1}
+\end{document}

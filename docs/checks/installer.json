@@ -1,0 +1,26 @@
+{
+  "6.11.2": {
+    "runtime": "6.11.2",
+    "dryRun": true,
+    "installed": true,
+    "version": "1.0.0",
+    "backup": true,
+    "reinstall": true,
+    "uninstall": true,
+    "unrelatedPreserved": true,
+    "rejectSecondUninstall": true,
+    "privateInstallRefused": true
+  },
+  "6.12.0": {
+    "runtime": "6.12.0",
+    "dryRun": true,
+    "installed": true,
+    "version": "1.0.0",
+    "backup": true,
+    "reinstall": true,
+    "uninstall": true,
+    "unrelatedPreserved": true,
+    "rejectSecondUninstall": true,
+    "privateInstallRefused": true
+  }
+}

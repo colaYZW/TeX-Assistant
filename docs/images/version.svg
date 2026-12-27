@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="32" viewBox="0 0 82 32" role="img" aria-label="v1.0.0">
+  <rect width="82" height="32" rx="6" fill="#213e5b"/>
+  <path d="M11 10h7l6 6-7 7-6-6z" stroke="#82e2d5" fill="none" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="14.8" cy="13.7" r="1.4" fill="#82e2d5"/>
+  <text x="51" y="21" fill="white" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">v1.0.0</text>
+</svg>
