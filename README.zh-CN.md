@@ -11,6 +11,8 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="docs/images/09-running.png">多对话截图</a> · <a href="docs/images/05-editor.png">完整截图</a> · <a href="docs/BUILD.md">从源码构建</a></p>
 
+<p align="center"><a href="https://github.com/colaYZW/TeX-Assistant/issues/new?template=01-bug-zh.yml">报告问题</a> · <a href="https://github.com/colaYZW/TeX-Assistant/issues/new?template=03-feature-zh.yml">功能建议</a></p>
+
 ![TeX Assistant 操作演示。用不同标签分别修改两句话，保存后更新 PDF，再查看第一句的差异。](docs/images/walkthrough-zh.gif)
 
 <sub>演示使用虚构论文和模拟回复，右侧为实测截图。解压后可用浏览器打开 <a href="docs/demo.html">离线演示</a>，逐步查看。</sub>

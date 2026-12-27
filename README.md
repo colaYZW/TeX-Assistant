@@ -11,6 +11,8 @@
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="docs/images/09-running.png">Parallel chats</a> · <a href="docs/images/05-editor.png">Full screenshot</a> · <a href="docs/BUILD.md">Build from source</a></p>
 
+<p align="center"><a href="https://github.com/colaYZW/TeX-Assistant/issues/new?template=02-bug-en.yml">Report a bug</a> · <a href="https://github.com/colaYZW/TeX-Assistant/issues/new?template=04-feature-en.yml">Suggest a feature</a></p>
+
 ![Separate chat tabs edit different sentences in TeXstudio. The editor saves the paper, rebuilds the PDF and shows a diff.](docs/images/walkthrough-en.gif)
 
 <sub>The tour pairs a fictional paper with real sidebar captures and scripted replies. Open the <a href="docs/demo.html#en">offline walkthrough</a> in your browser after extraction to step through it.</sub>

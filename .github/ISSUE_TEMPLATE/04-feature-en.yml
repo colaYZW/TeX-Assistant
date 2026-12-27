@@ -1,0 +1,22 @@
+name: "English · Suggest a feature"
+description: "Suggest a new feature or a way to make writing in TeXstudio easier."
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Use a short fictional example. Omit unpublished work, private chats, local paths, secrets and full logs.
+  - type: textarea
+    id: goal
+    attributes:
+      label: "What are you trying to do?"
+      description: "Describe a writing task and what makes it difficult today."
+      placeholder: "I often compare revisions from several turns and have to scroll back to find the replies."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "How would you like TeX Assistant to help?"
+      placeholder: "I'd like to bookmark replies so I can jump straight to an earlier edit in the sidebar."

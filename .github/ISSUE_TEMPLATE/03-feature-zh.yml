@@ -1,0 +1,22 @@
+name: "中文 · 功能建议"
+description: "分享写作中不方便的地方，或建议新的功能。"
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的内容会公开。** 请用简短的虚构示例，避免分享未公开的论文、真实对话、个人路径、密钥或完整日志。
+  - type: textarea
+    id: goal
+    attributes:
+      label: "你想完成什么？"
+      description: "描述一个写作场景，以及目前哪里不方便。"
+      placeholder: "例如，我需要反复比对几轮改稿，每次都要向上翻找之前的回复。"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "你希望 TeX Assistant 怎么做？"
+      placeholder: "例如，希望能给回复加书签，从侧栏一键跳回对应的改稿记录。"

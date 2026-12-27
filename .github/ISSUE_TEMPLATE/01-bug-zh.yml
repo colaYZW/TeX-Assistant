@@ -1,0 +1,31 @@
+name: "中文 · 报告问题"
+description: "安装失败、侧栏异常、改稿未生效或编译出错。"
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的内容会公开。** 可用[示例论文](https://github.com/colaYZW/TeX-Assistant/blob/main/samples/demo.tex)的副本复现。请勿贴出未公开的论文、真实对话、个人路径、密钥或完整日志。
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "你遇到了什么问题？"
+      description: "请说说你期待的结果和实际发生的情况。如有报错，只需摘录脱敏后的关键一句。"
+      placeholder: "例如，我希望保存后 PDF 自动刷新，但源文件已更新，PDF 仍显示旧内容。"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "问题出现前，你做了哪些操作？"
+      description: "写下能复现问题的最少步骤。如果偶尔出现，描述上一次发生时的操作即可。"
+      placeholder: "例如，打开示例论文，要求侧栏修改第一句，看到“已应用，待保存”后按 Ctrl+S。"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "使用环境"
+      description: "填写你知道的版本即可。"
+      placeholder: "例如，TeX Assistant 1.0.0，TeXstudio 4.9.10 便携版，Windows 11，XeLaTeX"

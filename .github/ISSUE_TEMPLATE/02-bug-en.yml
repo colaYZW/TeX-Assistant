@@ -1,0 +1,31 @@
+name: "English · Report a bug"
+description: "Report a problem with installation, the sidebar, edits or PDF builds."
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Try a copy of the [sample paper](https://github.com/colaYZW/TeX-Assistant/blob/main/samples/demo.tex). Keep unpublished work, private chats, local paths, secrets and full logs out of your report.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "What went wrong?"
+      description: "Describe what you expected and what happened. If there was an error, include only the key line with personal details removed."
+      placeholder: "I expected the PDF to refresh after saving. The source file changed, but the PDF still showed the old text."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "What did you do before the problem occurred?"
+      description: "Give the shortest steps that reproduce it. If it happens occasionally, describe the last time you saw it."
+      placeholder: "I opened the sample paper, asked the sidebar to revise the first sentence and pressed Ctrl+S when the edit was pending a save."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Your setup"
+      description: "Include any versions you know."
+      placeholder: "TeX Assistant 1.0.0, TeXstudio 4.9.10 portable, Windows 11, XeLaTeX"
